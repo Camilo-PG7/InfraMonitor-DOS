@@ -1,0 +1,22 @@
+# Dockerfile para desarrollo con hot-reload
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Instalar dependencias del sistema necesarias
+RUN apk add --no-cache libc6-compat
+
+# Copiar package files
+COPY package.json package-lock.json ./
+
+# Instalar todas las dependencias
+RUN npm ci
+
+# Copiar el resto del proyecto
+COPY . .
+
+# Exponer el puerto de Vite
+EXPOSE 5173
+
+# Iniciar Vite en modo dev, escuchando en todas las interfaces de red
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

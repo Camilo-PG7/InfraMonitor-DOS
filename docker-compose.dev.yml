@@ -1,0 +1,29 @@
+services:
+  # ─────────────────────────────────────────────────────────
+  # Modo DESARROLLO — Hot reload con Vite dev server
+  # ─────────────────────────────────────────────────────────
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: inframonitor-dev
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    volumes:
+      # Montar el código fuente para hot-reload
+      - .:/app
+      # Excluir node_modules del bind mount (usar el del contenedor)
+      - /app/node_modules
+    environment:
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
+      - TZ=America/Guayaquil
+      - CHOKIDAR_USEPOLLING=true
+    networks:
+      - inframonitor-dev-net
+
+networks:
+  inframonitor-dev-net:
+    driver: bridge
+    name: inframonitor-dev-network

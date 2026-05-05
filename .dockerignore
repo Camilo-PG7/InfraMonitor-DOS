@@ -1,0 +1,28 @@
+# ─── Node.js ───────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── Build output ──────────────────────────────────────────
+dist/
+dist-ssr/
+*.local
+
+# ─── Logs ──────────────────────────────────────────────────
+logs/
+*.log
+
+# ─── Environment & secrets ─────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── IDE ───────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+
+# ─── Docker ────────────────────────────────────────────────
+# No ignorar los archivos Docker en sí mismos
