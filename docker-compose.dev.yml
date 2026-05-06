@@ -1,3 +1,4 @@
+name: inframonitor-dev
 services:
   # ─────────────────────────────────────────────────────────
   # Modo DESARROLLO — Hot reload con Vite dev server

@@ -21,12 +21,14 @@ export default function LoginPage() {
 
     if (mode === 'login') {
       const { error } = await signIn(email, password);
-      if (error) setError('Credenciales incorrectas. Verifique su email y contrasena.');
+      if (error) setError(error.message === 'Invalid login credentials' 
+        ? 'Credenciales incorrectas. Verifique su email y contraseña.' 
+        : error.message);
     } else {
       if (!fullName.trim()) { setError('El nombre es requerido.'); setLoading(false); return; }
       const { error } = await signUp(email, password, fullName);
-      if (error) setError('Error al registrar. El email puede estar en uso.');
-      else setSuccess('Cuenta creada exitosamente. Puede iniciar sesion.');
+      if (error) setError(error.message);
+      else setSuccess('Cuenta creada exitosamente. Verifique su correo (si la confirmación está activa) o inicie sesión.');
     }
     setLoading(false);
   }

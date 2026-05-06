@@ -1,3 +1,4 @@
+name: inframonitor
 services:
   # ─────────────────────────────────────────────────────────
   # Aplicación principal (React + Vite → Nginx)
