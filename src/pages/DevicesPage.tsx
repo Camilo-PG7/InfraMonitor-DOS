@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, Search, Server, Pencil, Trash2, X, Save, AlertCircle, Wifi, WifiOff, AlertTriangle } from 'lucide-react';
+import { Plus, Search, Server, Pencil, Trash2, X, Save, AlertCircle, AlertTriangle } from 'lucide-react';
 import { supabase, Device, DeviceType, Location } from '../lib/supabase';
 
 type DeviceRow = Device & { device_types?: DeviceType; locations?: Location };

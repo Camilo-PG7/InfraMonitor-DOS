@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, Bell, Trash2, X, Save, AlertCircle, CheckCircle, Clock, Filter } from 'lucide-react';
+import { Plus, Bell, Trash2, X, Save, AlertCircle, CheckCircle, Clock } from 'lucide-react';
 import { supabase, Alert, AlertSeverity, Device, MetricType } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 
@@ -168,11 +168,11 @@ export default function AlertsPage({ onCountChange }: { onCountChange?: (n: numb
                     </div>
                     {alert.message && <p className="text-sm text-slate-400 mt-1">{alert.message}</p>}
                     <div className="flex flex-wrap gap-4 mt-2 text-xs text-slate-500">
-                      {(alert as any).devices && (
-                        <span>Dispositivo: <span className="text-slate-400">{(alert as any).devices.name}</span></span>
+                      {alert.devices && (
+                        <span>Dispositivo: <span className="text-slate-400">{alert.devices.name}</span></span>
                       )}
-                      {(alert as any).metric_types && (
-                        <span>Metrica: <span className="text-slate-400">{(alert as any).metric_types.name}</span></span>
+                      {alert.metric_types && (
+                        <span>Metrica: <span className="text-slate-400">{alert.metric_types.name}</span></span>
                       )}
                       {alert.value !== null && (
                         <span>Valor: <span className="text-slate-400">{alert.value}</span></span>

@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 import {
   LayoutDashboard, Server, MapPin, Activity, Bell, Users,
-  LogOut, Menu, X, ChevronRight, Shield, Database, Wifi,
-  AlertTriangle, CheckCircle, Clock
+  LogOut, Menu, X, ChevronRight, Shield, Clock,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -14,8 +13,6 @@ type Props = {
   children: ReactNode;
   alertCount?: number;
 };
-
-import { ReactNode } from 'react';
 
 const navItems: { id: Page; label: string; icon: typeof Server }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -143,5 +140,3 @@ export default function Layout({ currentPage, onNavigate, children, alertCount =
     </div>
   );
 }
-
-export { AlertTriangle, CheckCircle, Database, Wifi };

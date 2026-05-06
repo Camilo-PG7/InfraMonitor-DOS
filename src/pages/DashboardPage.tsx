@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Server, MapPin, Activity, Bell, AlertTriangle, CheckCircle, Clock, Wifi, WifiOff, TrendingUp } from 'lucide-react';
-import { supabase, Device, Alert, Metric } from '../lib/supabase';
+import { supabase, Device, Alert } from '../lib/supabase';
 
 type Stats = {
   totalDevices: number;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, Activity, Trash2, X, Save, AlertCircle, TrendingUp, TrendingDown } from 'lucide-react';
+import { Plus, Activity, Trash2, X, Save, AlertCircle } from 'lucide-react';
 import { supabase, Metric, MetricType, Device } from '../lib/supabase';
 
 type MetricRow = Metric & { devices?: Device; metric_types?: MetricType };
