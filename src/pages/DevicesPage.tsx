@@ -78,7 +78,7 @@ export default function DevicesPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm('¿Eliminar este dispositivo? Se eliminaran todas sus metricas y alertas asociadas.')) return;
+    if (!confirm('¿Eliminar este dispositivo? Se eliminarán todas sus métricas y alertas asociadas.')) return;
     await supabase.from('devices').delete().eq('id', id);
     loadAll();
   }
@@ -92,10 +92,10 @@ export default function DevicesPage() {
 
   const statusInfo = (status: string) => {
     switch (status) {
-      case 'online': return { color: 'text-emerald-400', bg: 'bg-emerald-400/10', dot: 'bg-emerald-500', label: 'En linea' };
-      case 'offline': return { color: 'text-slate-400', bg: 'bg-slate-400/10', dot: 'bg-slate-500', label: 'Sin conexion' };
+      case 'online': return { color: 'text-emerald-400', bg: 'bg-emerald-400/10', dot: 'bg-emerald-500', label: 'En línea' };
+      case 'offline': return { color: 'text-slate-400', bg: 'bg-slate-400/10', dot: 'bg-slate-500', label: 'Sin conexión' };
       case 'warning': return { color: 'text-amber-400', bg: 'bg-amber-400/10', dot: 'bg-amber-500', label: 'Advertencia' };
-      case 'critical': return { color: 'text-red-400', bg: 'bg-red-400/10', dot: 'bg-red-500', label: 'Critico' };
+      case 'critical': return { color: 'text-red-400', bg: 'bg-red-400/10', dot: 'bg-red-500', label: 'Crítico' };
       default: return { color: 'text-slate-500', bg: 'bg-slate-500/10', dot: 'bg-slate-600', label: 'Desconocido' };
     }
   };
@@ -134,10 +134,10 @@ export default function DevicesPage() {
           className="px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-300 focus:outline-none focus:border-red-500"
         >
           <option value="all">Todos los estados</option>
-          <option value="online">En linea</option>
-          <option value="offline">Sin conexion</option>
+          <option value="online">En línea</option>
+          <option value="offline">Sin conexión</option>
           <option value="warning">Advertencia</option>
-          <option value="critical">Critico</option>
+          <option value="critical">Crítico</option>
           <option value="unknown">Desconocido</option>
         </select>
       </div>
@@ -162,7 +162,7 @@ export default function DevicesPage() {
                     <div className={`w-2 h-2 rounded-full flex-shrink-0 ${si.dot} ${device.status === 'online' ? 'animate-pulse' : ''}`} />
                     <h3 className="font-semibold text-slate-100 truncate">{device.name}</h3>
                     {device.is_critical && (
-                      <AlertTriangle size={12} className="text-amber-400 flex-shrink-0" title="Dispositivo critico" />
+                      <AlertTriangle size={12} className="text-amber-400 flex-shrink-0" title="Dispositivo crítico" />
                     )}
                   </div>
                   <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -233,10 +233,10 @@ export default function DevicesPage() {
                   <select value={form.status} onChange={e => setForm({ ...form, status: e.target.value as Device['status'] })}
                     className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-red-500">
                     <option value="unknown">Desconocido</option>
-                    <option value="online">En linea</option>
-                    <option value="offline">Sin conexion</option>
+                    <option value="online">En línea</option>
+                    <option value="offline">Sin conexión</option>
                     <option value="warning">Advertencia</option>
-                    <option value="critical">Critico</option>
+                    <option value="critical">Crítico</option>
                   </select>
                 </div>
                 <div>
@@ -285,7 +285,7 @@ export default function DevicesPage() {
                   <input type="checkbox" id="is_critical" checked={form.is_critical}
                     onChange={e => setForm({ ...form, is_critical: e.target.checked })}
                     className="w-4 h-4 accent-red-600 rounded" />
-                  <label htmlFor="is_critical" className="text-sm text-slate-300">Dispositivo critico (requiere monitoreo prioritario)</label>
+                  <label htmlFor="is_critical" className="text-sm text-slate-300">Dispositivo crítico (requiere monitoreo prioritario)</label>
                 </div>
               </div>
             </div>
